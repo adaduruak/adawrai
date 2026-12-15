@@ -3,101 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ada Duru Ak — Portfolio</title>
+<title>Ada Duru Ak | Writing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body{font:16px/1.65 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;
-       max-width:660px;margin:90px auto 120px;padding:0 24px}
-  h1{font-size:16px;font-weight:600;margin:0}
-  .muted{color:#888}
-  nav{margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
-  nav a{color:#888;text-decoration:none}
-  nav a:hover{color:#111}
-  h2{font-size:16px;font-weight:600;margin:80px 0 14px}
-  p{margin:0 0 1.1em}
-  a{color:#111;text-underline-offset:3px;text-decoration-thickness:1px}
-  ul{list-style:none;padding:0;margin:20px 0 0}
-  li{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #eee;padding:10px 0}
-  li:last-child{border-bottom:1px solid #eee}
-  details{margin-top:20px}
-  summary{cursor:pointer;color:#888;font-size:14px}
-  summary:hover{color:#111}
-  .oped{margin-top:20px}
-  .posters{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 0}
-  .posters img{width:100%;display:block;border:1px solid #eee}
-  .posters span{display:block;font-size:13px;color:#888;margin-top:6px}
-  footer{margin-top:100px;font-size:13px;color:#888}
-  @media(max-width:560px){body{margin-top:56px}.posters{grid-template-columns:1fr}}
+  :root{--ink:#111;--navy:#1f2a6b;--red:#e5202b;--green:#0b6b3a;--soft:#f3f3f1;--muted:#6f6f6a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Archivo,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:#fff}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  .bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid var(--ink)}
+  .bar-inner{max-width:1080px;margin:auto;padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .bar .name{font-family:"Archivo Black",sans-serif;font-size:15px;text-decoration:none;letter-spacing:.02em}
+  .bar nav{display:flex;gap:20px;font-size:14px;font-weight:500}
+  .bar nav a{text-decoration:none}
+  .bar nav a:hover{color:var(--red)}
+
+  .wrap{max-width:1080px;margin:auto;padding:0 28px}
+
+  .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding:90px 0 100px}
+  .tag{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .hero h1{font-family:"Archivo Black",sans-serif;font-size:clamp(3.2rem,8vw,6rem);line-height:.95;color:var(--navy);margin:18px 0 24px}
+  .hero h1 span{color:var(--red)}
+  .hero p{font-size:1.15rem;max-width:520px}
+  .hero-img{transform:rotate(3deg);box-shadow:0 24px 50px -20px rgba(0,0,0,.45);transition:transform .4s}
+  .hero-img:hover{transform:rotate(0) scale(1.02)}
+
+  section{padding:80px 0;border-top:2px solid var(--ink)}
+  .sign{display:inline-block;background:var(--green);color:#fff;font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.06em;padding:6px 14px;border-radius:4px}
+  section h2{font-family:"Archivo Black",sans-serif;font-size:clamp(2rem,4.5vw,3rem);line-height:1.05;color:var(--navy);margin:18px 0 26px}
+  .text{max-width:700px}
+  .text p{margin-bottom:1.15em}
+  .summary{max-width:700px;font-size:1.1rem;border-left:5px solid var(--red);padding-left:20px;margin-bottom:40px}
+
+  .viewer{border:2px solid var(--ink);margin-bottom:36px;background:var(--soft)}
+  .viewer-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--navy);color:#fff;padding:10px 16px;font-weight:600;font-size:15px}
+  .viewer-top a{font-weight:500;font-size:13px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6)}
+  .viewer iframe{width:100%;height:85vh;min-height:560px;border:0;display:block;background:#fff}
+
+  .posters{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:24px}
+  .posters img{border:2px solid var(--ink);transition:transform .3s}
+  .posters a:hover img{transform:translateY(-4px)}
+  .canva{display:inline-block;margin-bottom:40px;font-weight:600;color:var(--red);text-decoration:none;border-bottom:2px solid var(--red)}
+
+  footer{border-top:2px solid var(--ink)}
+  footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding-bottom:60px;font-size:14px;color:var(--muted)}
+  footer a{text-decoration:none;font-weight:600;color:var(--ink)}
+
+  @media (max-width:820px){
+    .bar nav{display:none}
+    .hero{grid-template-columns:1fr;padding:56px 0 70px;gap:40px}
+    .hero-img{max-width:300px}
+    section{padding:60px 0}
+    .posters{grid-template-columns:1fr}
+    .viewer iframe{height:75vh}
+  }
 </style>
 </head>
 <body>
 
-<h1>Ada Duru Ak</h1>
-<div class="muted">Writing Portfolio · WRAI 13500 · Fall 2026</div>
-<nav>
-  <a href="#intro">Introduction</a>
-  <a href="#oped">Op-Ed</a>
-  <a href="#process">Research Process</a>
-  <a href="#research">Research Essay</a>
-  <a href="#translation">Creative Translation</a>
-</nav>
-
-<h2 id="intro">Introduction</h2>
-<p>I would call myself a beginner — not in the kindergarten sense, but in the sense of someone just starting out in academia. I got my first taste of research in high school through two mentored projects, one with a PhD student and one with an adjunct professor at NYU, and since my freshman fall I have worked on research projects here on campus. So most of what I write is academic. When I write for fun, it's usually about what I'm curious about outside of class: anthropology and sociology (especially "studying up," which is a real term, I promise), and sometimes ethics and effective altruism.</p>
-<p>Before this class, almost everyone I wrote for already knew my field: professors, teachers, and my PI. Outside of that, my audience was my friends, and that writing was mostly thank-you notes, birthday cards, and the Christmas cards I try to write every year to tell them how much I appreciate them. Writing for experts made me comfortable, maybe too comfortable. Because my readers usually already knew and cared about my topic, I got used to rushing past explanations and leaving jargon undefined. This class put me in front of different readers: newspaper readers for my op-ed, and people walking past a bulletin board for my posters. Neither audience owes me their attention, and neither knows what "anti-pluralism" means.</p>
-<p>I learned that most clearly through feedback. Professor Marvin and my peer reviewer, Denis, both pointed to the same thing: I wasn't considering that my readers might not already be educated on my topic. Hearing it from two people made it hard to ignore. I don't think one semester fully changed how I write, but it made me aware of the habit, and I'll keep working on it. You can see that work in my creative translation project, where turning my research essay into posters meant translating my own vocabulary into words a passerby would understand.</p>
-<p>The hardest part of writing for me is starting. I'm an avid procrastinator, and the problem isn't finding the first sentence; it's sitting down at all. Once I do, my other struggle is sounding confident. I tend to deflect, writing things like "this is generally the case, but more studies are needed," and I have to go back and catch those hedges myself. My posters pushed me on this. A poster that hedges loses the person walking by, so I had to find a version of my argument that was bold but still honest.</p>
-<p>One idea about writing that changed for me came from my op-ed. I thought a strong op-ed meant sources, facts, quotes, data, and statistics, so that's what I focused on. But that took away from the whole purpose of an op-ed, which is to tell people what I think. Learning that evidence should support my argument rather than replace it has made me more willing to actually take a position.</p>
-<p>This semester was a big challenge. In my first two semesters I always had a math or quantitative course, but this time almost all of my classes were in the social sciences, and I was writing constantly — for my research, for fun, and for this class. What I'm most proud of is that I made it through and came out a better writer, and this class is a big part of why.</p>
-
-<h2 id="oped">Op-Ed</h2>
-<p>I argue that federal law should require campaigns to label realistic AI-generated media showing real candidates, because deepfakes and the "liar's dividend" make it harder for voters to know what actually happened. The piece brings my research on disinformation and democratic backsliding to a public audience, and shows how I learned to make a policy argument while taking free-speech objections seriously.</p>
-<ul><li><span>Before the U.S. Midterms, Voters Deserve to Know What AI Made</span><span class="muted">Op-Ed</span></li></ul>
-<details>
-  <summary>Read the op-ed</summary>
-  <div class="oped">
-    <p>The 2026 U.S. midterms are less than two months away, and artificial intelligence is already part of American campaigning in ways voters may not realize.</p>
-    <p>A recent <a href="https://www.washingtonpost.com/politics/2026/09/05/chatgpt-bans-campaigns-using-ai-make-ads-theyre-doing-it-anyway/" target="_blank">Washington Post review</a> of campaign-finance disclosures found 39 congressional candidates who reported paying for OpenAI subscriptions this cycle, two of whom said explicitly they used it for advertising, alongside roughly 30 PACs and party committees. Consultants told the Post these disclosures almost certainly understate real usage.</p>
-    <p>Most of that use is mundane, like drafting emails or writing ad copy. Some campaigns, though, are using AI to fabricate evidence.</p>
-    <p>I am an undergraduate Global Affairs student who has spent the past two years studying electioneering and democratic backsliding, and part of that work was seeing how Russia's disinformation network tried to shape opinion around its full-scale invasion of Ukraine, from <a href="https://dfrlab.org/2024/07/09/ai-tools-usage-for-disinformation-in-the-war-in-ukraine/" target="_blank">a deepfake</a> of Volodymyr Zelensky "surrendering" in the war's first weeks to more convincing fabricated videos of Ukraine's military leadership later on. Once a fake claim was out there, it kept circulating long after it had been proven false. That is the same problem now arriving in American campaigns at scale.</p>
-    <p>A realistic video can show a candidate saying words they never said; cloned audio can reproduce a politician's voice. Earlier this month, Texas Senate candidate Ken Paxton's campaign <a href="https://www.axios.com/2026/09/09/ai-political-ads-deepfakes-2026-elections" target="_blank">released an ad</a> built around an AI-generated version of his opponent, James Talarico, reciting his own old social media posts.</p>
-    <p>The immediate risk is obvious. Voters may believe something that never happened. AI-generated media also creates a second problem even when a video is real. Once convincing fakes are common, a politician caught in a scandal can just claim it was AI.</p>
-    <p>Researchers call this the "liar's dividend." In experiments involving more than 15,000 American adults, political scientists Kaylyn Jackson Schiff, Daniel Schiff and Natália Bueno <a href="https://www.cambridge.org/core/journals/american-political-science-review/article/liars-dividend-can-politicians-claim-misinformation-to-evade-accountability/687FEE54DBD7ED0C96D72B26606AA073" target="_blank">found</a> that when politicians falsely dismissed real, damaging information as misinformation, those denials often helped preserve political support. Fake information can carry political weight even when nobody fabricates anything.</p>
-    <p>This matters now because the country is entering the final stretch of the midterms. The general election is November 3, and the FEC's 60-day <a href="https://www.fec.gov/help-candidates-and-committees/dates-and-deadlines/2026-reporting-dates/electioneering-communications-periods-general-election-2026/" target="_blank">electioneering-communications period</a> began September 4. For the next two months, voters will be surrounded by campaign content while candidates compete for attention. They shouldn't also have to independently verify whether every realistic clip in their feed documents something that actually happened.</p>
-    <p>Brazil, which votes for president on October 4, already <a href="https://www.reuters.com/world/americas/brazil-races-rein-ai-weeks-before-election-2026-09-01/" target="_blank">implemented rules</a> regarding AI in elections. Regulators came up with the rules after Flávio Bolsonaro's party <a href="https://www.reuters.com/business/media-telecom/brazils-bolsonaro-is-barred-this-years-election-can-his-ai-avatar-campaign-2026-07-28/" target="_blank">circulated</a> an AI-generated avatar of his father, former president Jair Bolsonaro. New rules state that candidates who use deepfakes to spread false content could <a href="https://brazilreports.com/brazil-defines-rules-for-ai-in-elections-candidates-could-lose-mandate-if-they-use-tools-to-spread-fake-new/5874/" target="_blank">lose their mandate</a> if elected, <a href="https://www.courthousenews.com/brazil-court-bans-ai-chatbots-from-offering-election-advice/" target="_blank">ban</a> chatbots from electoral opinion-generation.</p>
-    <p>Brazil's rules go further than my proposal, as a broad ban would go too far. AI is also used for satire and other routine campaign work, and none of that should be treated as deceptive by default. Realistic synthetic media depicting a real candidate saying or doing something that never happened, however, should be labeled.</p>
-    <p>That's already the direction most states are taking. 31 have <a href="https://www.ncsl.org/elections-and-campaigns/artificial-intelligence-ai-in-elections-and-campaigns" target="_blank">enacted deepfake laws</a> as of June, 28 of them disclosure-based, though Minnesota, Texas and Maryland go further and ban certain deceptive deepfakes outright near or throughout election season. The result? A patchwork. A video made in one state can spread nationwide in minutes, while whether a voter sees a warning depends on the state law where it was posted.</p>
-    <p>Some argue that this isn't the government's business. Civil libertarians warn that disclosure laws could lead to regulators getting to define what truth is, and that unclear laws can negatively impact free speech. In 2024 a federal judge put <a href="https://firstamendment.mtsu.edu/post/calif-laws-cracking-down-on-election-deepfakes-by-ai-face-legal-challenges/" target="_blank">a California law</a> banning "materially deceptive" election content on hold as a likely First Amendment violation, and Elon Musk's X later <a href="https://www.cbsnews.com/sanfrancisco/news/elon-musk-california-deepfake-lawsuit-ab-2655/" target="_blank">sued</a> the state over a related disclosure rule.</p>
-    <p>A disclosure requirement isn't a truth mandate, though. It doesn't ask a court or a campaign to fact check, only to say when the medium itself was synthetic. <a href="https://www.fec.gov/help-candidates-and-committees/advertising-and-disclaimers/" target="_blank">Federal law</a> does not require political advertisements to be factually accurate, but they strictly enforce "sponsorship disclosure" laws. Disclosing that a video was AI-generated follows that logic.</p>
-    <p>A label isn't going to end propaganda or change anyone's mind on its own. Its job is to give voters a fact check before they judge a candidate on altered evidence, and their judgment shouldn't depend on whether they have time to learn about metadata. As campaigns adopt AI faster than the law can track it, disclosure rules should be the ones catching up, not voters.</p>
-    <p>Voters can decide for themselves whether a candidate's words are offensive, persuasive, dishonest, brave, or irrelevant. But federal law should help them understand whether those words were ever said at all.</p>
+<div class="bar">
+  <div class="bar-inner">
+    <a href="#top" class="name">ADA DURU AK</a>
+    <nav>
+      <a href="#intro">Intro</a>
+      <a href="#oped">Op-Ed</a>
+      <a href="#process">Process</a>
+      <a href="#research">Research</a>
+      <a href="#translation">Translation</a>
+    </nav>
   </div>
-</details>
-
-<h2 id="process">Research Process</h2>
-<p>My field journals began by tracking how Europe is packaged for outside audiences, from a dining-hall lemon mousse to a cruise ad, until a mid-semester pivot had them circling what happens when mainstream parties work with the far right. My research proposal turned that question into a project. Together, they show a research question I found along the way rather than one I started with.</p>
-<ul>
-  <li><a href="field-journals.pdf" target="_blank">Field Journals #1–10</a><span class="muted">PDF</span></li>
-  <li><a href="research-proposal.pdf" target="_blank">Research Proposal</a><span class="muted">PDF</span></li>
-</ul>
-
-<h2 id="research">Research Essay</h2>
-<p>Using V-Party's Anti-Pluralism Index, I find that the mainstream parties that governed with Norway's Progress Party and the Finns Party did not become more anti-pluralist, and their far-right partners did not moderate either — a pattern I call "containment without moderation." I argue it depended on the mainstream's ability to end the cooperation, so Levitsky and Ziblatt's gatekeeping argument holds only under certain conditions. It's the most ambitious piece here, and the one where I learned to make a careful claim from imperfect data.</p>
-<ul>
-  <li><a href="research-essay.pdf" target="_blank">Taming or Tainting? Far-Right Coalitions and Democratic Norms in Fennoscandia</a><span class="muted">PDF</span></li>
-</ul>
-
-<h2 id="translation">Creative Translation</h2>
-<p>I translated my research essay into two campus posters, an illustrated infographic and a fake emergency-exit sign, for people walking past a bulletin board. Both carry the essay's core claim that letting the far right in is only as safe as your ability to show it the door. Side by side, they show how form changes the way an argument lands, and my reflection explains what I cut and how I balanced boldness with accuracy.</p>
-<div class="posters">
-  <a href="poster-exit.png" target="_blank"><img src="poster-exit.png" alt="Exit-sign poster: Exit to the far-right"><span>Minimalist</span></a>
-  <a href="poster-illustrated.png" target="_blank"><img src="poster-illustrated.png" alt="Illustrated poster: Can you tame the far right by inviting it in?"><span>Maximalist</span></a>
 </div>
-<ul>
-  <li><a href="translation-reflection.pdf" target="_blank">Process Reflection &amp; AI Statement</a><span class="muted">PDF</span></li>
-  <li><a href="https://canva.link/3bvebkld3w3mgd6" target="_blank">Posters in Canva</a><span class="muted">Link</span></li>
-</ul>
 
-<footer>© 2026 Ada Duru Ak</footer>
+<div class="wrap" id="top">
+
+  <header class="hero">
+    <div>
+      <div class="tag">Writing Portfolio · WRAI 13500 · Fall 2026</div>
+      <h1>Ada Duru Ak<span>.</span></h1>
+      <p>I'm a Global Affairs student. I write about democracy and the far right in Europe.</p>
+    </div>
+    <img class="hero-img" src="Far-right%20coalition%20translation%20poster%20(1).png" alt="Exit-sign poster: Exit to the far-right">
+  </header>
+
+  <section id="intro">
+    <div class="sign">01 →</div>
+    <h2>Introduction</h2>
+    <div class="text">
+      <p>I'm a sophomore and a beginner writer in academia. In high school I did two mentored research projects, one with a PhD student and one with an adjunct professor at NYU. Since my freshman fall I've been working on research projects on campus, so most of my writing is academic. I also write for fun about anthropology and sociology, especially "studying up," and sometimes about ethics and effective altruism.</p>
+      <p>Before this class I mostly wrote for professors, teachers, and my PI. For friends, I wrote thank-you notes, birthday cards, and Christmas cards telling them how much I appreciate them. Most of my readers already knew and cared about my topics, so I got used to rushing past explanations and leaving jargon unexplained. In this class I wrote for people who don't know my topic, like newspaper readers for my op-ed and students walking past a bulletin board for my posters.</p>
+      <p>The feedback I got this semester kept pointing to the same problem. Professor Marvin and my peer reviewer, Denis, both said I wasn't thinking about readers who aren't already educated on my topic. I'm much more aware of this now, and I'm going to keep working on it. My posters helped, because I had to turn words like "anti-pluralism" into something a person could understand in a few seconds.</p>
+      <p>The hardest part of writing for me is starting. I'm an avid procrastinator, and sitting down to write is my biggest hurdle. Once I start, I struggle with sounding confident. I hedge a lot, with lines like "this is generally the case, but more studies need to be done," and I have to go back and catch those myself. The posters helped with this too, because a poster that hedges loses the person walking by.</p>
+      <p>My op-ed changed how I think about evidence. I focused so much on sources, facts, quotes, and statistics that I almost forgot to give my opinion, which was the whole point. Now I use evidence to back up my argument.</p>
+      <p>This semester was a big challenge. My first two semesters always included a math or quantitative class, and this semester almost all of my classes were social science. I was writing all the time, for research, for fun, and for this class. I'm most proud that I got through it as a better writer, and this class helped me get there.</p>
+    </div>
+  </section>
+
+  <section id="oped">
+    <div class="sign">02 →</div>
+    <h2>Op-Ed</h2>
+    <p class="summary">My op-ed argues that federal law should require campaigns to label realistic AI-generated videos and audio of real candidates. Deepfakes make it harder for voters to know what really happened, and they let politicians call real evidence fake. This was my first time writing about my research on disinformation for a general audience.</p>
+    <div class="viewer">
+      <div class="viewer-top"><span>Before the U.S. Midterms, Voters Deserve to Know What AI Made</span><a href="Ak_Op_Ed_Edited%20(1).pdf" target="_blank">Open in new tab ↗</a></div>
+      <iframe src="Ak_Op_Ed_Edited%20(1).pdf" title="Op-Ed"></iframe>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sign">03 →</div>
+    <h2>Research Process</h2>
+    <p class="summary">My field journals started with how Europe gets marketed to Americans, from a lemon mousse at South Dining Hall to a cruise ad. Halfway through the semester I switched to what happens when mainstream parties govern with the far right, and my research proposal turned that into a research question. These pieces show how my topic changed over the semester.</p>
+    <div class="viewer">
+      <div class="viewer-top"><span>Field Journals</span><a href="Field%20Journals%20(1).pdf" target="_blank">Open in new tab ↗</a></div>
+      <iframe src="Field%20Journals%20(1).pdf" title="Field Journals"></iframe>
+    </div>
+    <div class="viewer">
+      <div class="viewer-top"><span>Research Proposal</span><a href="annotated-Ak_Part%2520C.docx.pdf" target="_blank">Open in new tab ↗</a></div>
+      <iframe src="annotated-Ak_Part%2520C.docx.pdf" title="Research Proposal"></iframe>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="sign">04 →</div>
+    <h2>Research Essay</h2>
+    <p class="summary">I used V-Party's Anti-Pluralism Index to see whether governing with the far right changed mainstream parties in Norway and Finland. The mainstream parties stayed the same and the far-right parties didn't moderate, so the real safeguard was the mainstream's ability to end the coalition, which I call "containment without moderation." This is the biggest project in my portfolio.</p>
+    <div class="viewer">
+      <div class="viewer-top"><span>Taming or Tainting? Far-Right Coalitions and Democratic Norms in Fennoscandia</span><a href="annotated-WRAI_Research_Paper%20(1).docx.pdf" target="_blank">Open in new tab ↗</a></div>
+      <iframe src="annotated-WRAI_Research_Paper%20(1).docx.pdf" title="Research Essay"></iframe>
+    </div>
+  </section>
+
+  <section id="translation">
+    <div class="sign">05 →</div>
+    <h2>Creative Translation</h2>
+    <p class="summary">I turned my research essay into two posters for people walking past a campus bulletin board: an illustrated infographic and a fake emergency exit sign. Both share my main finding that letting the far right in is only as safe as your ability to show it the door. Side by side, they show how design changes the way the same argument comes across.</p>
+    <div class="posters">
+      <a href="Far-right%20coalition%20translation%20poster%20(1).png" target="_blank"><img src="Far-right%20coalition%20translation%20poster%20(1).png" alt="Exit-sign poster"></a>
+      <a href="Far-right%20coalition%20translation%20poster.png" target="_blank"><img src="Far-right%20coalition%20translation%20poster.png" alt="Illustrated poster"></a>
+    </div>
+    <a class="canva" href="https://canva.link/3bvebkld3w3mgd6" target="_blank">View both posters in Canva ↗</a>
+    <div class="viewer">
+      <div class="viewer-top"><span>Process Reflection &amp; AI Statement</span><a href="annotated-Ak_CTP%20Process%20Reflection.pdf" target="_blank">Open in new tab ↗</a></div>
+      <iframe src="annotated-Ak_CTP%20Process%20Reflection.pdf" title="Process Reflection and AI Statement"></iframe>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Ada Duru Ak · 2026</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
 </body>
 </html>
